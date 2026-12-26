@@ -27,6 +27,10 @@ pdf, err := invoices.PDF(invoiceapi.Invoice{
 ## Custom
 
 ```go
+invoiceapi.Invoice{From: invoiceapi.Party{Name: "Ann Shop"}, To: buyer, Items: items} // another seller than Config.From
+```
+
+```go
 invoiceapi.Config{Text: map[string]string{"Invoice": "វិក្កយបត្រ", "Total": "សរុប"}, Logo: png}
 
 r.GET("/invoice/:id", auth.RequireAuth(), func(c *gin.Context) {

@@ -53,6 +53,7 @@ type Invoice struct {
 	Date     time.Time // now (default)
 	Due      time.Time // zero = no line
 	Paid     time.Time // zero = not paid
+	From     Party     // another seller than Config.From
 	To       Party
 	Items    []Item // required
 	Fees     []Fee
@@ -209,7 +210,11 @@ func (m *Module) head(d *drawing, in Invoice) float64 {
 	}
 	y = min(y-34, side-18)
 	end := y
-	for i, party := range []Party{m.config.From, in.To} {
+	from := in.From
+	if from.Name == "" {
+		from = m.config.From
+	}
+	for i, party := range []Party{from, in.To} {
 		x, line := left+float64(i)*(right-left)/2, y
 		if party.Name == "" {
 			continue
