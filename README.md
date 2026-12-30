@@ -1,5 +1,7 @@
 # invoice-api: Invoices and receipts as PDF
 
+**[Example](https://sornisith.github.io/example/invoice-api)**
+
 Makes a clean A4 PDF in Go, without another program. Latin and Khmer letters are inside, text can be copied.
 
 ## Configuration
